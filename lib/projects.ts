@@ -13,7 +13,7 @@ export interface ProjectItem {
   overview: string[];
   features: { title: string; detail: string }[];
   accentColor: string;
-  mockupVariant: "ligtas" | "resetaph" | "txguard" | "pila" | "rxpill" | "helix" | "yung-sampay";
+  mockupVariant: "ligtas" | "resetaph" | "pila" | "rxpill" | "helix" | "txguard" | "yung-sampay";
 }
 
 export interface CitationItem {
@@ -103,7 +103,7 @@ export const CITATIONS: Record<string, CitationItem> = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PROJECTS DATA (source order breaks ties on the same date)
+// PROJECTS DATA (for ties on the same date, earlier items rank newer)
 // Drop real cover images at /public/projects/[slug]/cover.png at any time.
 // ─────────────────────────────────────────────────────────────────────────────
 export const PROJECTS: ProjectItem[] = [
@@ -212,27 +212,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    slug: "txguard",
-    addedOn: "2026-12-21",
-    name: "TxGuard Studio",
-    season: "Dec 2026",
-    tagline: "Step through nested transactions and see how each savepoint changes the stack.",
-    subtitle: "Interactive transaction scope validator",
-    cover: "/projects/txguard/cover.png",
-    tags: ["React", "TypeScript", "Vite", "Monaco Editor", "Zustand", "GSAP"],
-    accentColor: "#DDF45A",
-    mockupVariant: "txguard",
-    overview: [
-      "What happens when you roll back to an earlier savepoint? TxGuard Studio lets students write a sequence of transaction commands and watch a deterministic pushdown automaton (DPDA) process it one step at a time.",
-      "The simulator runs in the browser using a simplified transaction model. In the example shown here, rolling back to a removes the newer savepoint b. Releasing a then lets the transaction commit.",
-    ],
-    features: [
-      { title: "Sequence editor", detail: "Write a sequence or load an example to explore nested transactions, duplicate savepoint names, and missing rollback targets." },
-      { title: "State diagram", detail: "Follow the active state and transition rule alongside the current command and stack." },
-      { title: "Trace playback", detail: "Advance by one statement or one transition to see how a single rollback can take several steps." },
-    ],
-  },
-  {
     slug: "pila",
     addedOn: "2026-12-21",
     name: "Pila",
@@ -295,6 +274,27 @@ export const PROJECTS: ProjectItem[] = [
       { title: "Rule analysis", detail: "Check source code for errors before running it against a dataset." },
       { title: "Typed inputs", detail: "Mark a value as missing to test how a rule handles it differently from zero, false, or an empty string." },
       { title: "Repeatable examples", detail: "Each preset pairs synthetic records with a fixed evaluation time so results can be compared across edits." },
+    ],
+  },
+  {
+    slug: "txguard",
+    addedOn: "2026-12-21",
+    name: "TxGuard Studio",
+    season: "Dec 2026",
+    tagline: "Step through nested transactions and see how each savepoint changes the stack.",
+    subtitle: "Interactive transaction scope validator",
+    cover: "/projects/txguard/cover.png",
+    tags: ["React", "TypeScript", "Vite", "Monaco Editor", "Zustand", "GSAP"],
+    accentColor: "#DDF45A",
+    mockupVariant: "txguard",
+    overview: [
+      "What happens when you roll back to an earlier savepoint? TxGuard Studio lets students write a sequence of transaction commands and watch a deterministic pushdown automaton (DPDA) process it one step at a time.",
+      "The simulator runs in the browser using a simplified transaction model. In the example shown here, rolling back to a removes the newer savepoint b. Releasing a then lets the transaction commit.",
+    ],
+    features: [
+      { title: "Sequence editor", detail: "Write a sequence or load an example to explore nested transactions, duplicate savepoint names, and missing rollback targets." },
+      { title: "State diagram", detail: "Follow the active state and transition rule alongside the current command and stack." },
+      { title: "Trace playback", detail: "Advance by one statement or one transition to see how a single rollback can take several steps." },
     ],
   },
   {

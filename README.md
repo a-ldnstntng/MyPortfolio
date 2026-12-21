@@ -36,10 +36,10 @@ All site copy, social links, inline bio citations, project metadata, and gallery
 Project covers are composed in `components/ProjectCover.tsx` using assets under `public/projects`. Cover paths include
 - `/public/projects/ligtas-metro/cover.png`
 - `/public/projects/resetaph/cover.png`
-- `/public/projects/txguard/cover.png`
 - `/public/projects/pila/cover.png`
 - `/public/projects/rxpill/cover.png`
 - `/public/projects/helix/cover.png`
+- `/public/projects/txguard/cover.png`
 - `/public/projects/yung-sampay/cover.png`
 
 ### Adding Hackathon Photos to `/gallery`

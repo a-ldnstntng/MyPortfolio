@@ -336,7 +336,7 @@ export default function PortfolioContent() {
             </a>
           </Card>
 
-          {PROJECTS.filter(({ slug }) => ["txguard", "pila", "rxpill", "helix"].includes(slug)).map((project) => (
+          {PROJECTS.filter(({ slug }) => ["pila", "rxpill", "helix", "txguard"].includes(slug)).map((project) => (
             <Card key={project.slug} asChild className="group cursor-pointer">
               <a href={`/projects/${project.slug}`}>
                 <div className="aspect-[3/2] rounded-xl mb-5 overflow-hidden">

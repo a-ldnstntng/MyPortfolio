@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PROJECTS } from "./projects";
+import { PROJECTS, type ProjectItem } from "./projects";
 
 export const orderLabels = {
   newest: "newest first",
@@ -10,11 +10,29 @@ export const orderLabels = {
   za: "name Z–A",
 };
 
-type Order = keyof typeof orderLabels;
+export type Order = keyof typeof orderLabels;
 const storageKey = "projects-order";
 
 function isOrder(value: string | null): value is Order {
   return value !== null && Object.hasOwn(orderLabels, value);
+}
+
+export function sortProjects(items: readonly ProjectItem[], order: Order): ProjectItem[] {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      switch (order) {
+        case "newest":
+          return b.item.addedOn.localeCompare(a.item.addedOn) || a.index - b.index;
+        case "oldest":
+          return a.item.addedOn.localeCompare(b.item.addedOn) || b.index - a.index;
+        case "az":
+          return a.item.name.localeCompare(b.item.name, "en") || a.index - b.index;
+        case "za":
+          return b.item.name.localeCompare(a.item.name, "en") || b.index - a.index;
+      }
+    })
+    .map(({ item }) => item);
 }
 
 export function useProjectOrder() {
@@ -40,14 +58,7 @@ export function useProjectOrder() {
     }
   }
 
-  const projects = [...PROJECTS].sort((a, b) => {
-    switch (order) {
-      case "newest": return b.addedOn.localeCompare(a.addedOn);
-      case "oldest": return a.addedOn.localeCompare(b.addedOn);
-      case "az": return a.name.localeCompare(b.name, "en");
-      case "za": return b.name.localeCompare(a.name, "en");
-    }
-  });
+  const projects = sortProjects(PROJECTS, order);
 
   return { projects, order, changeOrder };
 }

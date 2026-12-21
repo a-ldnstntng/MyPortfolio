@@ -131,9 +131,6 @@
 .project-art-reseta {
   background: radial-gradient(ellipse at 88% 10%, #458567 0%, #1d604a 30%, #103d30 62%, #08251e 100%);
 }
-.project-art-bayani {
-  background: radial-gradient(ellipse at 0% 100%, #8e7ba1 0%, #55465f 32%, #302a3c 64%, #1c1926 100%);
-}
 .project-art-brand {
   position: absolute;
   top: 10%;
@@ -196,32 +193,7 @@
 }
 .project-art-reseta .project-phone-back { left: 70%; }
 .project-art-reseta .project-phone-front { left: 42%; }
-.project-browser {
-  position: absolute;
-  top: 22%;
-  left: 50%;
-  width: auto;
-  height: 69%;
-  aspect-ratio: 1280 / 950;
-  transform: translateX(-50%);
-  overflow: hidden;
-  border-radius: 1.2cqw;
-  background: #171717;
-  box-shadow: 0 3cqw 6cqw #0006;
-  display: flex;
-  flex-direction: column;
-}
-.project-browser-bar {
-  display: flex;
-  align-items: center;
-  gap: .65cqw;
-  padding: 1.2cqw 1.5cqw;
-  color: #bcbcbc;
-  font: 1.2cqw var(--font-geist-sans), sans-serif;
-}
-.project-browser-bar i { width: .7cqw; height: .7cqw; border-radius: 50%; background: #737373; }
-.project-browser-bar span { margin-left: 2cqw; }
-.project-browser img { display: block; width: 100%; min-height: 0; flex: 1; object-fit: contain; object-position: top; }
+
 @media (max-width: 639px) {
   .project-card { width: 86vw; }
 }

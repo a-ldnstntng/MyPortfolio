@@ -1,5 +1,7 @@
 "use client";
 
+import ProjectCover from "@/components/ProjectCover";
+import { PROJECTS } from "@/lib/projects";
 import Marquee from "@/components/Marquee";
 import TechIcon from "@/components/TechIcon";
 import {
@@ -12,8 +14,6 @@ import {
   Globe,
   ChatCircle,
   CloudRain,
-  Bus,
-  CurrencyCircleDollar,
   Plugs,
   DeviceMobile,
 } from "@phosphor-icons/react";
@@ -336,110 +336,30 @@ export default function PortfolioContent() {
             </a>
           </Card>
 
-          {/* PARA PO! */}
-          <Card asChild className="group cursor-pointer">
-            <a
-              href="https://github.com/a-ldnstntng/para-po"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div
-                className="aspect-[16/9] rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-500
-                            mb-5 flex items-center justify-center overflow-hidden
-                            group-hover:from-emerald-600 group-hover:to-emerald-400 transition-all duration-500"
-              >
-                <Bus
-                  size={56}
-                  weight="duotone"
-                  className="text-white/20"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 className="text-xl font-bold text-sand-100 mb-1 flex items-center gap-2">PARA PO!
-                <ArrowUpRight
-                  size={20}
-                  weight="bold"
-                  className="text-sand-500/0 group-hover:text-sand-300 transition-colors duration-200"
-                  aria-hidden="true"
-                />
-              </h3>
-              <p className="text-sm text-sand-400 font-medium mb-3">
-                NCR Commute &amp; PUV Transit Guide
-              </p>
-              <p className="text-sm text-sand-400/60 mb-4">
-                Philippine public transit guide treating Taglish as a first-class
-                citizen. Features conversational route extraction via multi-model
-                Gemini cascade, digital transit passes, offline-first PWA, and
-                crowdsourced accuracy.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "React 19",
-                  "TypeScript",
-                  "Vite",
-                  "Tailwind CSS",
-                  "Node.js",
-                  "Express",
-                  "Gemini API",
-                  "SQLite",
-                  "Capacitor",
-                ].map((tag) => (
-                  <Badge key={tag}>
-                    <TechIcon name={tag} size={12} />
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </a>
-          </Card>
-
-          {/* BayaniRemit */}
-          <Card asChild className="group cursor-pointer">
-            <a
-              href="https://github.com/a-ldnstntng/BayaniRemit"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div
-                className="aspect-[16/9] rounded-xl bg-gradient-to-br from-violet-700 to-violet-500
-                            mb-5 flex items-center justify-center overflow-hidden
-                            group-hover:from-violet-600 group-hover:to-violet-400 transition-all duration-500"
-              >
-                <CurrencyCircleDollar
-                  size={56}
-                  weight="duotone"
-                  className="text-white/20"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 className="text-xl font-bold text-sand-100 mb-1 flex items-center gap-2">
-                BayaniRemit
-                <ArrowUpRight
-                  size={20}
-                  weight="bold"
-                  className="text-sand-500/0 group-hover:text-sand-300 transition-colors duration-200"
-                  aria-hidden="true"
-                />
-              </h3>
-              <p className="text-sm text-sand-400 font-medium mb-3">
-                Remittance &amp; Household Budget Tracker
-              </p>
-              <p className="text-sm text-sand-400/60 mb-4">
-                OFW remittance and household allocation tracker, originally built
-                as a full relational database project (11-table, 3NF schema) —
-                now being rebuilt into a real full-stack app with a budget-tracker
-                feel.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {["PostgreSQL", "MySQL"].map((tag) => (
-                  <Badge key={tag}>
-                    <TechIcon name={tag} size={12} />
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </a>
-          </Card>
+          {PROJECTS.filter(({ slug }) => ["txguard", "pila", "rxpill", "helix"].includes(slug)).map((project) => (
+            <Card key={project.slug} asChild className="group cursor-pointer">
+              <a href={`/projects/${project.slug}`}>
+                <div className="aspect-[3/2] rounded-xl mb-5 overflow-hidden">
+                  <ProjectCover project={project} />
+                </div>
+                <h3 className="text-xl font-bold text-sand-100 mb-1 flex items-center gap-2">
+                  {project.name}
+                  <ArrowUpRight size={20} weight="bold" aria-hidden="true"
+                    className="text-sand-500/0 group-hover:text-sand-300 transition-colors duration-200" />
+                </h3>
+                <p className="text-sm text-sand-400 font-medium mb-3">{project.subtitle}</p>
+                <p className="text-sm text-sand-400/60 mb-4">{project.tagline}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Badge key={tag}>
+                      <TechIcon name={tag} size={12} />
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </a>
+            </Card>
+          ))}
 
           {/* AIRelay */}
           <Card asChild className="group cursor-pointer">

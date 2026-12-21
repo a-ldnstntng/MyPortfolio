@@ -5,7 +5,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import ProjectCover from "@/components/ProjectCover";
 import { useTheme } from "@/components/ThemeProvider";
-import { PROJECTS, type ProjectItem } from "@/lib/projects";
+import type { ProjectItem } from "@/lib/projects";
+import { useProjectOrder, orderLabels } from "@/lib/useProjectOrder";
 
 function ProjectCard({
   project,
@@ -53,7 +54,7 @@ function ProjectCard({
       </div>
 
       {/* Row 1: Project Name + Dim Monospace Season Label */}
-      <div className="mt-3 flex items-baseline gap-3">
+      <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="whitespace-nowrap font-geistSans text-[15px] font-normal text-foreground group-hover:text-[#48bcce] transition-colors duration-200">
           {project.name}
         </span>
@@ -72,6 +73,7 @@ function ProjectCard({
 
 export default function ProjectsPage() {
   const { theme } = useTheme();
+  const { projects, order, changeOrder } = useProjectOrder();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const targetScrollRef = useRef<number>(0);
   const rafRef = useRef<number>(0);
@@ -100,6 +102,11 @@ export default function ProjectsPage() {
     } catch {
       // ignore
     }
+  }, [order]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
 
     const animateScroll = () => {
       if (!el) return;
@@ -142,6 +149,7 @@ export default function ProjectsPage() {
 
     // Keyboard Left / Right arrow navigation
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLSelectElement) return;
       if (e.key === "ArrowRight") {
         e.preventDefault();
         const base = isAnimatingRef.current ? targetScrollRef.current : el.scrollLeft;
@@ -195,7 +203,31 @@ export default function ProjectsPage() {
     >
       <Navbar />
 
-      <main className="flex h-full flex-col justify-center pt-16 sm:pt-12">
+      <main className="flex h-full flex-col justify-center pt-20 sm:pt-16 md:pt-12">
+        <label className="relative ml-[max(1.5rem,6.5vw)] flex w-fit shrink-0 items-center gap-2 font-geistMono text-[13px] md:absolute md:top-5 md:z-50">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+            <path d="M2 4h12M2 8h8M2 12h4" />
+          </svg>
+          <select
+            aria-label="Sort projects"
+            value={order}
+            onChange={(event) => {
+              changeOrder(event.target.value);
+              cancelAnimationFrame(rafRef.current);
+              isAnimatingRef.current = false;
+              targetScrollRef.current = 0;
+              if (scrollRef.current) scrollRef.current.scrollLeft = 0;
+            }}
+            className="h-11 cursor-pointer appearance-none bg-transparent pr-5 focus-visible:outline-offset-2"
+          >
+            {Object.entries(orderLabels).map(([value, label]) => (
+              <option className="bg-background text-foreground" key={value} value={value}>{label}</option>
+            ))}
+          </select>
+          <svg aria-hidden="true" className="pointer-events-none absolute right-0" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <path d="m2 4 4 4 4-4" />
+          </svg>
+        </label>
         <div
           ref={scrollRef}
           onMouseDown={handleMouseDown}
@@ -212,7 +244,7 @@ export default function ProjectsPage() {
           aria-label="Projects carousel"
           className="projects-track flex gap-3 overflow-x-auto snap-x snap-mandatory sm:snap-none py-4 no-scrollbar cursor-grab active:cursor-grabbing"
         >
-          {PROJECTS.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project.slug}
               project={project}

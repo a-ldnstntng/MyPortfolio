@@ -7,19 +7,20 @@ import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import ProjectCover from "@/components/ProjectCover";
 import { useTheme } from "@/components/ThemeProvider";
-import { PROJECTS } from "@/lib/projects";
+import { useProjectOrder } from "@/lib/useProjectOrder";
 
 export default function ProjectDetailClient({ slug }: { slug: string }) {
   const { theme } = useTheme();
 
-  const index = PROJECTS.findIndex((p) => p.slug === slug);
+  const { projects } = useProjectOrder();
+  const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) {
     notFound();
   }
 
-  const project = PROJECTS[index];
-  const prevProject = index > 0 ? PROJECTS[index - 1] : null;
-  const nextProject = index < PROJECTS.length - 1 ? PROJECTS[index + 1] : null;
+  const project = projects[index];
+  const prevProject = index > 0 ? projects[index - 1] : null;
+  const nextProject = index < projects.length - 1 ? projects[index + 1] : null;
 
   return (
     <div

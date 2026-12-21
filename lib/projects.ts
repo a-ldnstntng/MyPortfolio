@@ -1,7 +1,8 @@
 export interface ProjectItem {
   slug: string;
   name: string;
-  season: string; // e.g., "Fall 2026" — editable placeholder
+  season: string;
+  addedOn: string; // Portfolio listing date, YYYY-MM-DD
   tagline: string; // One-line description under card
   subtitle: string;
   featuredWide?: boolean; // Makes LIGTAS METRO slightly wider as the top project
@@ -12,7 +13,7 @@ export interface ProjectItem {
   overview: string[];
   features: { title: string; detail: string }[];
   accentColor: string;
-  mockupVariant: "ligtas" | "resetaph" | "parapo" | "bayaniremit" | "netforge" | "yung-sampay";
+  mockupVariant: "ligtas" | "resetaph" | "txguard" | "pila" | "rxpill" | "helix" | "yung-sampay";
 }
 
 export interface CitationItem {
@@ -102,12 +103,13 @@ export const CITATIONS: Record<string, CitationItem> = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PROJECTS DATA (Ordered Left-to-Right as Requested)
+// PROJECTS DATA (source order breaks ties on the same date)
 // Drop real cover images at /public/projects/[slug]/cover.png at any time.
 // ─────────────────────────────────────────────────────────────────────────────
 export const PROJECTS: ProjectItem[] = [
   {
     slug: "ligtas-metro",
+    addedOn: "2026-10-27",
     name: "LIGTAS METRO",
     season: "Fall 2026", // PLACEHOLDER: edit season label as needed
     tagline: "Flood-aware commute radar and road passability platform for Metro Manila.",
@@ -158,6 +160,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "resetaph",
+    addedOn: "2026-10-27",
     name: "ResetaPH",
     season: "Fall 2026", // PLACEHOLDER: edit season label as needed
     tagline: "Prescription scanner that decodes doctor reseta, compares PH generic drug prices, and builds a Taglish care guide.",
@@ -209,155 +212,104 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    slug: "para-po",
-    name: "PARA PO!",
-    season: "Summer 2026", // PLACEHOLDER: edit season label as needed
-    tagline: "Offline-capable NCR public transit guide that understands natural Taglish commute queries.",
-    subtitle: "Philippine Public Transit Guide & Taglish Route Extractor",
-    featuredWide: false,
-    cover: "/projects/para-po/cover.png",
-    github: "https://github.com/a-ldnstntng/para-po",
-    liveUrl: "", // PLACEHOLDER: add deployed URL when live
-    tags: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
-      "Gemini API",
-      "SQLite",
-      "Capacitor",
-      "Web Speech API",
-    ],
-    accentColor: "#10b981",
-    mockupVariant: "parapo",
+    slug: "txguard",
+    addedOn: "2026-12-21",
+    name: "TxGuard Studio",
+    season: "Dec 2026",
+    tagline: "Step through nested transactions and see how each savepoint changes the stack.",
+    subtitle: "Interactive transaction scope validator",
+    cover: "/projects/txguard/cover.png",
+    tags: ["React", "TypeScript", "Vite", "Monaco Editor", "Zustand", "GSAP"],
+    accentColor: "#DDF45A",
+    mockupVariant: "txguard",
     overview: [
-      "Navigating Metro Manila's jeepneys, UV Express vans, buses, tricycles, and rail lines relies on commuter wisdom shared in conversational Taglish rather than rigid GTFS feeds. PARA PO! is an offline-capable NCR public transit guide that treats Taglish as a first-class citizen, turning colloquial directions into structured, step-by-step transit itineraries.",
-      "Backed by a React 19 + TypeScript frontend and an Express + SQLite (sql.js) persistence layer, the app uses a multi-model Gemini cascade to extract vehicle mode badges, landmark transfer points, actionable instructions, and estimated Philippine Peso (₱) fares—paired with hands-free Filipino (fil-PH) voice input via the Web Speech API.",
-      "Extracted routes are rendered as scannable Thermal Print Commute Tickets with generated barcodes and saved to a local Terminal Dispatch Archive for offline access and community upvote verification.",
+      "What happens when you roll back to an earlier savepoint? TxGuard Studio lets students write a sequence of transaction commands and watch a deterministic pushdown automaton (DPDA) process it one step at a time.",
+      "The simulator runs in the browser using a simplified transaction model. In the example shown here, rolling back to a removes the newer savepoint b. Releasing a then lets the transaction commit.",
     ],
     features: [
-      {
-        title: "Taglish & Filipino Voice Route Extraction",
-        detail:
-          "Parses natural Taglish queries and fil-PH voice dictation into structured multi-leg PUV itineraries with PHP fare estimates.",
-      },
-      {
-        title: "Thermal Print Commute Tickets",
-        detail:
-          "Renders step-by-step transit cards complete with mode badges, landmark transfer nodes, and scannable barcodes.",
-      },
-      {
-        title: "Offline SQLite Terminal Dispatch Archive",
-        detail:
-          "Caches verified routes locally via sql.js with instant search filtering and crowdsourced accuracy upvotes.",
-      },
+      { title: "Sequence editor", detail: "Write a sequence or load an example to explore nested transactions, duplicate savepoint names, and missing rollback targets." },
+      { title: "State diagram", detail: "Follow the active state and transition rule alongside the current command and stack." },
+      { title: "Trace playback", detail: "Advance by one statement or one transition to see how a single rollback can take several steps." },
     ],
   },
   {
-    slug: "bayaniremit",
-    name: "BayaniRemit",
-    season: "Spring 2026", // PLACEHOLDER: edit season label as needed
-    tagline: "Relational database and YNAB-style envelope tracker for OFW remittance and household allocation.",
-    subtitle: "OFW Remittance & Household Financial Allocation System",
-    featuredWide: false,
-    cover: "/projects/bayaniremit/cover.png",
-    github: "https://github.com/a-ldnstntng/BayaniRemit",
-    liveUrl: "https://bayani-remit.vercel.app",
-    tags: [
-      "Next.js",
-      "React 19",
-      "TypeScript",
-      "PostgreSQL",
-      "Supabase",
-      "Tailwind CSS",
-      "Zustand",
-      "Recharts",
-    ],
-    accentColor: "#a78bfa",
-    mockupVariant: "bayaniremit",
+    slug: "pila",
+    addedOn: "2026-12-21",
+    name: "Pila",
+    season: "Dec 2026",
+    tagline: "Book a visit, check in, and see how many people are ahead of you.",
+    subtitle: "Multi-branch booking and queue management",
+    cover: "/projects/pila/cover.png",
+    github: "https://github.com/Lucero-Na-Pusa/Multi-Branch_Management_system",
+    tags: ["Node.js", "Express", "Prisma", "PostgreSQL", "Playwright"],
+    accentColor: "#2942FA",
+    mockupVariant: "pila",
     overview: [
-      "Overseas Filipino Workers (OFWs) send remittances home every month, yet families often lack a unified system to track how transfer batches are allocated across household needs, tuition, debt, and savings goals. BayaniRemit is a relational database and household envelope budgeting platform built for OFWs and their beneficiaries.",
-      "Architected around an 11-table, Third Normal Form (3NF) PostgreSQL schema (profiles, beneficiaries, income_sources, transfer_providers, exchange_rate_snapshots, remittance_batches, envelopes, envelope_allocations, transactions, savings_goals, and audit_log) with Supabase Row Level Security, it pairs strict relational integrity with a clean monochromatic dark fintech interface.",
-      "Remitters can split incoming transfer batches across custom household envelopes, log local PHP (₱) expenses against allocations, compare transfer provider fee snapshots, and export chronological audit ledgers to CSV.",
+      "Pila connects appointment booking with the queue at each branch. Customers can find a service near them, reserve a time, and get a numbered ticket when they check in.",
+      "Staff see the waiting list for their branch. As they call tickets and finish visits, customers can follow their place in line.",
     ],
     features: [
-      {
-        title: "11-Table, 3NF Relational Schema",
-        detail:
-          "Normalized PostgreSQL database modeling remittance batches, exchange rate snapshots, beneficiaries, and envelope allocations with RLS.",
-      },
-      {
-        title: "YNAB-Style Household Envelope Budgeting",
-        detail:
-          "Splits remittance inflows across dedicated family expense categories with real-time On Track / Over Budget status tracking.",
-      },
-      {
-        title: "Audit Trail & Ledger CSV Export",
-        detail:
-          "Chronological transaction logging across currencies and transfer providers with one-click spreadsheet export.",
-      },
+      { title: "Branch search", detail: "Search by service, organization, or address and review available times in Manila time." },
+      { title: "Check-in", detail: "Turn a confirmed appointment into a queue ticket on the day of the visit." },
+      { title: "Repeat visits", detail: "Pick a past visit to book the same service at the same branch for a new date." },
     ],
   },
   {
-    slug: "netforge",
-    name: "NetForge",
-    season: "Spring 2026", // PLACEHOLDER: edit season label as needed
-    tagline: "Mobile network topology designer, Layer 2/3 packet simulator, and graph algorithm visualizer.",
-    subtitle: "Mobile Network Topology Designer & Packet Simulator",
-    featuredWide: false,
-    cover: "/projects/netforge/cover.png",
-    github: "https://github.com/Renz5678/NetForge",
-    liveUrl: "", // PLACEHOLDER: add APK / release link if desired
-    tags: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "React Native Skia",
-      "Zustand",
-      "Supabase",
-      "PostgreSQL",
-      "AsyncStorage",
-      "Jest",
-    ],
-    accentColor: "#48bcce",
-    mockupVariant: "netforge",
+    slug: "rxpill",
+    addedOn: "2026-12-21",
+    name: "RxPill",
+    season: "Dec 2026",
+    tagline: "A bilingual medication reminder prototype with a garden that grows as you log doses.",
+    subtitle: "Illustrated mobile reminder prototype",
+    cover: "/projects/rxpill/cover.png",
+    tags: ["Figma", "HTML", "CSS", "JavaScript"],
+    accentColor: "#00865A",
+    mockupVariant: "rxpill",
     overview: [
-      "Designing and validating Layer 2 and Layer 3 network topologies traditionally requires desktop simulators like Cisco Packet Tracer or physical lab racks. NetForge brings offline-first network topology design, packet simulation, and step-by-step graph algorithm visualization to mobile via React Native, Expo, and a GPU-accelerated 2D Skia canvas.",
-      "Users wire together Routers, Switches, Firewalls, WAN Uplinks, and Department Hosts with per-port IPv4/CIDR addressing, Access/Trunk VLANs, static routes, single-area OSPF, and stateless firewall ACL rule chains. Six pure-TypeScript graph algorithms—Dijkstra's SPF, A* Pathfinding, Multi-Source BFS, DFS Cycle Detection (with Tarjan's articulation points), BFS Topological Sort (with VLSM subnetting), and Prim's MST—power both the live routing tables and an interactive frame-by-frame canvas replay.",
-      "Includes a Five-Phase Validate Pass that audits topology readiness and a syntax-accurate Cisco IOS CLI Configuration Exporter that generates ready-to-paste router and switch scripts.",
+      "RxPill explores a simple question people face when following a daily schedule. Did I already log this dose? The Today screen pairs each scheduled medicine with a time and shows which entries are complete.",
+      "The prototype uses fictional schedules and simulated reminders. Each entry adds flowers to a small garden, giving the day a visual record.",
     ],
     features: [
-      {
-        title: "GPU-Accelerated Skia Topology Canvas",
-        detail:
-          "Touch-first diagramming for Routers, Switches, Firewalls, WANs, and Hosts with port-level wiring and pinch-to-zoom gestures.",
-      },
-      {
-        title: "Layer 2/3 Packet Simulator & Six Graph Visualizers",
-        detail:
-          "Simulates hop-by-hop packet routing with Longest Prefix Match, VLAN tagging, ACL evaluation, and step-by-step replays of Dijkstra, A*, BFS, DFS/Tarjan, TopoSort, and Prim's MST.",
-      },
-      {
-        title: "Cisco IOS CLI Configuration Exporter",
-        detail:
-          "Generates syntax-accurate interface, OSPF, switchport VLAN, and extended ACL configuration scripts per device.",
-      },
+      { title: "Today view", detail: "Check the next scheduled entry and review what has already been logged." },
+      { title: "Garden progress", detail: "Watch the garden fill with flowers against a sky that changes from morning to night." },
+      { title: "Language options", detail: "Explore the main flow in Filipino or preview it in English." },
+    ],
+  },
+  {
+    slug: "helix",
+    addedOn: "2026-12-21",
+    name: "HELIX",
+    season: "Dec 2026",
+    tagline: "A browser IDE for writing and testing clinical rules against synthetic data.",
+    subtitle: "HELIX Studio and rule evaluator",
+    cover: "/projects/helix/cover.png",
+    github: "https://github.com/a-ldnstntng/HELIX",
+    tags: ["C11", "WebAssembly", "Emscripten", "Monaco Editor"],
+    accentColor: "#BBD7B2",
+    mockupVariant: "helix",
+    overview: [
+      "HELIX Studio puts a rule editor, sample data, and evaluation results in one workspace. Start with a preset, change a condition or an input value, and run the rule again to see which records trigger an alert.",
+      "The C lexer, parser, and evaluator run in the browser as WebAssembly. Monaco handles editing and syntax highlighting while a worker runs the language engine.",
+    ],
+    features: [
+      { title: "Rule analysis", detail: "Check source code for errors before running it against a dataset." },
+      { title: "Typed inputs", detail: "Mark a value as missing to test how a rule handles it differently from zero, false, or an empty string." },
+      { title: "Repeatable examples", detail: "Each preset pairs synthetic records with a fixed evaluation time so results can be compared across edits." },
     ],
   },
   {
     slug: "yung-sampay",
-    name: "Yung Sampay",
+    addedOn: "2026-11-25",
+    name: "Nanay’s Rooftop Laundry",
     season: "Fall 2026",
     tagline: "A Filipino 3D rooftop arcade game about rescuing laundry before the monsoon hits.",
     subtitle: "Filipino Rooftop Arcade Game",
-    cover: "/projects/yung-sampay/cover.webp",
+    cover: "/projects/yung-sampay/cover.png",
     tags: ["Godot 4.7", "GDScript", "Blender"],
     accentColor: "#26332f",
     mockupVariant: "yung-sampay",
     overview: [
-      "Yung Sampay brings a Filipino neighborhood to life as a blocky, high-angle 3D diorama inspired by Unrailed! Grab the sinampay from clotheslines, toss it into the blue batya, and work around gusts, barbecue smoke, and cats that steal laundry.",
+      "Nanay’s Rooftop Laundry brings a Filipino neighborhood to life as a blocky, high-angle 3D diorama inspired by Unrailed! Grab the sinampay from clotheslines, toss it into the blue batya, and work around gusts, barbecue smoke, and cats that steal laundry.",
       "The seven-day campaign starts at Nanay’s laundry counter. Take customer orders, make your way to the rooftop, and end the day with a receipt and grade. Bagyo Rush and Daily Forecast offer shorter ways to play.",
     ],
     features: [

@@ -33,12 +33,14 @@ All site copy, social links, inline bio citations, project metadata, and gallery
 - **[`lib/projects.ts`](./lib/projects.ts)**
 
 ### Dropping in Real Project Cover Images
-Each project card reads from `/public/projects/[slug]/cover.png` (and falls back automatically to a custom-coded device UI mockup if no image file is present):
+Project covers are composed in `components/ProjectCover.tsx` using assets under `public/projects`. Cover paths include
 - `/public/projects/ligtas-metro/cover.png`
 - `/public/projects/resetaph/cover.png`
-- `/public/projects/para-po/cover.png`
-- `/public/projects/bayaniremit/cover.png`
-- `/public/projects/netforge/cover.png`
+- `/public/projects/txguard/cover.png`
+- `/public/projects/pila/cover.png`
+- `/public/projects/rxpill/cover.png`
+- `/public/projects/helix/cover.png`
+- `/public/projects/yung-sampay/cover.png`
 
 ### Adding Hackathon Photos to `/gallery`
 Currently `/gallery` renders `coming soon.` while `GALLERY_ARCHIVES` in `lib/projects.ts` is empty. Adding an item to `GALLERY_ARCHIVES` automatically activates the responsive photo archive grid.

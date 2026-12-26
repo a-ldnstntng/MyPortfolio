@@ -46,10 +46,6 @@ export const SITE_CONFIG = {
       href: "https://www.linkedin.com/in/ali-andrei-tanting-126a7140b",
     },
     {
-      label: "x",
-      href: "https://x.com/liandrei_",
-    },
-    {
       label: "email",
       href: "mailto:andreiladines1901@gmail.com", // PLACEHOLDER: replace with your preferred email address
     },

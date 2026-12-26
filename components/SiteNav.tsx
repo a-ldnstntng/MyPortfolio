@@ -1,4 +1,4 @@
-import ManilaClock from "./ManilaClock";
+import ManilaClock, { PortfolioYear } from "./ManilaClock";
 import Link from "@/components/PageTurn";
 import { SITE_CONFIG } from "@/lib/projects";
 import styles from "@/app/home.module.css";
@@ -11,7 +11,7 @@ export function Header() {
         <svg viewBox="0 0 50 50" aria-hidden="true">
           <path d="M21 1l8 1-1 16L42 7l5 7-15 10 17 4-2 9-17-6 7 16-9 3-5-17-10 14-7-6 12-13-17 1 1-9 16 2L6 10l7-5 10 13Z"/>
         </svg>
-        Portfolio ’{String(new Date().getFullYear()).slice(-2)}
+        Portfolio<PortfolioYear />
       </Link>
       <nav aria-label="Portfolio">
         <Link href="/projects">Projects</Link>

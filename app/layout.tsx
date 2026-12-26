@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { PageTurn } from "@/components/PageTurn";
+import { ManilaTimeProvider } from "@/components/ManilaClock";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistMono = JetBrains_Mono({
@@ -81,7 +82,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="scroll-smooth overflow-x-clip bg-background text-foreground font-geistMono">
-        <ThemeProvider><PageTurn>{children}</PageTurn></ThemeProvider>
+        <ThemeProvider>
+          <ManilaTimeProvider>
+            <PageTurn>{children}</PageTurn>
+          </ManilaTimeProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

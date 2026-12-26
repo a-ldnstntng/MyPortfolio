@@ -1,24 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./ManilaClock.module.css";
 
+const timeZone = "Asia/Manila";
 const manila = new Intl.DateTimeFormat("en-US", {
-  timeZone: "Asia/Manila", hourCycle: "h23", hour: "2-digit", minute: "2-digit",
+  timeZone, hourCycle: "h23", hour: "2-digit", minute: "2-digit",
 });
+const year = new Intl.DateTimeFormat("en-US", { timeZone, year: "2-digit" });
+const ManilaNow = createContext<number | null>(null);
 
-export default function ManilaClock() {
-  const [time, setTime] = useState("");
-  const [greeting, setGreeting] = useState(false);
-  const reset = useRef<number>();
+export function ManilaTimeProvider({ children }: { children: ReactNode }) {
+  const [timestamp, setTimestamp] = useState<number | null>(null);
 
   useEffect(() => {
     let timer: number;
     function update() {
       window.clearTimeout(timer);
       const now = Date.now();
-      setTime(manila.format(now));
+      setTimestamp(now);
       timer = window.setTimeout(update, 60000 - now % 60000);
     }
     update();
@@ -26,9 +27,23 @@ export default function ManilaClock() {
     return () => {
       document.removeEventListener("visibilitychange", update);
       window.clearTimeout(timer);
-      window.clearTimeout(reset.current);
     };
   }, []);
+
+  return <ManilaNow.Provider value={timestamp}>{children}</ManilaNow.Provider>;
+}
+
+export function PortfolioYear() {
+  const now = useContext(ManilaNow);
+  return now === null ? null : ` ’${year.format(now)}`;
+}
+
+export default function ManilaClock() {
+  const now = useContext(ManilaNow);
+  const time = now === null ? "" : manila.format(now);
+  const [greeting, setGreeting] = useState(false);
+  const reset = useRef<number>();
+  useEffect(() => () => window.clearTimeout(reset.current), []);
 
   const [hours, minutes] = time.split(":");
   const hour = Number(hours);

@@ -92,6 +92,15 @@
 .marks path:nth-child(4) { transform: translate(-64px, 0) }
 .intro { padding: clamp(30px,5vh,80px) 0; gap: 24px }
 .intro p { font-size: clamp(24px,2.6vw,46px); max-width: 19em; line-height: 1.12; letter-spacing: -.055em }
+.location {
+  display: block;
+  width: fit-content;
+  margin-bottom: .35em;
+  font: 700 clamp(24px, 2.2vw, 38px)/1 Caveat, cursive;
+  letter-spacing: normal;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
 .work {
   padding: 1em 1.65em;
   border-radius: 55% 46% 51% 48% / 58% 54% 48% 44%;

@@ -1,3 +1,4 @@
+import ManilaClock from "./ManilaClock";
 import Link from "@/components/PageTurn";
 import { SITE_CONFIG } from "@/lib/projects";
 import styles from "@/app/home.module.css";
@@ -25,7 +26,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer>
-      <span>© {new Date().getFullYear()} Ali Andrei Tanting</span>
+      <ManilaClock />
       <nav aria-label="Social and archive links">
         <Link className={styles.legacy} href="/legacy">Legacy version ↗</Link>
         {SITE_CONFIG.socials.filter(s => s.label !== "email").map(s =>

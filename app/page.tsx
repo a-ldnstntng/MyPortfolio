@@ -28,7 +28,10 @@ export default function Home() {
         </div>
       </div>
       <section className={styles.intro} aria-label="Introduction">
-        <p>Building and designing with agents.</p>
+        <p>
+          <span className={styles.location}>CS student in Manila.</span>{" "}
+          Building and designing with agents.
+        </p>
         <Link className={styles.work} href="/projects">View projects <span>↗</span></Link>
       </section>
       <Footer />

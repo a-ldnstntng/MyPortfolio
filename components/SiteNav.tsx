@@ -26,7 +26,8 @@ export function Footer() {
   return (
     <footer>
       <span>© {new Date().getFullYear()} Ali Andrei Tanting</span>
-      <nav aria-label="Social links">
+      <nav aria-label="Social and archive links">
+        <Link className={styles.legacy} href="/legacy">Legacy version ↗</Link>
         {SITE_CONFIG.socials.filter(s => s.label !== "email").map(s =>
           <a href={s.href} key={s.label}>{s.label === "github" ? "GitHub" : s.label === "linkedin" ? "LinkedIn" : "X"} ↗</a>
         )}

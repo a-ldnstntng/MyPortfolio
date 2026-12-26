@@ -16,36 +16,72 @@ const designs = [
 export default function Designs() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const current = designs[index];
+  const demoUrl = "/designs/demos/" + current.id + ".html";
+
+  function openDemo(i: number) {
+    setIndex(i);
+    setLoaded(false);
+    setOpen(true);
+    dialog.current?.showModal();
+  }
+
+  function closeDemo() {
+    dialog.current?.close();
+  }
+
   function step(delta: number) {
+    setLoaded(false);
     setIndex(i => (i + delta + designs.length) % designs.length);
   }
+
   return (
     <Paper title="Designs" color="#ffda43" note="Mockups made using my own design.md skill">
       <div className={s.designs}>
         {designs.map((item, i) => (
-          <button key={item.id} style={{ "--tint": item.color } as CSSProperties} onClick={() => {
-            setIndex(i);
-            dialog.current?.showModal();
-          }}>
+          <button key={item.id} style={{ "--tint": item.color } as CSSProperties} onClick={() => openDemo(i)}>
             <Image src={"/designs/" + item.id + ".png"} alt={item.alt} width={1366} height={924} />
             <span className={s.note}>{item.title}&nbsp;↗</span>
           </button>
         ))}
       </div>
-      <dialog className={s.viewer} ref={dialog} aria-label="Design mockups" onKeyDown={e => {
-        if (e.key === "ArrowLeft") step(-1);
-        if (e.key === "ArrowRight") step(1);
-      }}>
+      <dialog
+        className={s.viewer}
+        ref={dialog}
+        aria-label={current.title + " interactive prototype"}
+        onClose={() => { setOpen(false); setLoaded(false); }}
+        onClick={e => {
+          const box = dialog.current?.getBoundingClientRect();
+          if (box && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) {
+            closeDemo();
+          }
+        }}
+        onKeyDown={e => {
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
+        }}
+      >
         <div className={s.controls}>
-          <a href={"/designs/" + current.id + ".png"} target="_blank" rel="noreferrer">Full size ↗</a>
-          <button onClick={() => dialog.current?.close()}>Close ×</button>
+          <a href={demoUrl} target="_blank" rel="noreferrer">Open full screen ↗</a>
+          <button type="button" onClick={closeDemo}>Close ×</button>
         </div>
-        <Image src={"/designs/" + current.id + ".png"} alt={current.alt} width={1366} height={924} />
+        <div className={s.frame}>
+          {open && !loaded && <span className={s.loading}>Loading {current.title}…</span>}
+          {open && (
+            <iframe
+              key={current.id}
+              src={demoUrl}
+              title={current.title + " interactive prototype"}
+              onLoad={() => setLoaded(true)}
+            />
+          )}
+        </div>
         <div className={s.controls}>
-          <button onClick={() => step(-1)} aria-label="Previous image">←</button>
+          <button type="button" onClick={() => step(-1)} aria-label="Previous prototype">←</button>
           <span aria-live="polite">{index + 1} / {designs.length} · {current.title}</span>
-          <button onClick={() => step(1)} aria-label="Next image">→</button>
+          <button type="button" onClick={() => step(1)} aria-label="Next prototype">→</button>
         </div>
       </dialog>
     </Paper>

@@ -96,9 +96,11 @@
 .designs img { width: 100%; height: auto; aspect-ratio: 1.46; object-fit: contain; transform: rotate(-2deg); transition: transform .25s; filter: drop-shadow(4px 5px 0 #0009) }
 .designs button:nth-child(even) img { transform: rotate(2deg) }
 .designs button:hover img { transform: scale(1.06) }
-.viewer { margin: auto; width: min(94vw,1250px); background: var(--sheet); color: black; padding: 12px 3vw; border: 3px solid; font-size: clamp(15px,1.5vw,22px) }
+.viewer { margin: auto; width: min(96vw,1380px); background: var(--sheet); color: black; padding: 10px clamp(12px,1.8vw,24px); border: 3px solid; font-size: clamp(15px,1.4vw,20px) }
 .viewer::backdrop { background: #000c }
-.viewer img { width: 100%; height: min(68svh, 61vw); object-fit: contain }
+.frame { position: relative; width: 100%; height: min(80svh, 880px); border: 2px solid #0003; background: #f2f1ec; overflow: hidden }
+.frame iframe { width: 100%; height: 100%; border: 0; display: block }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(20px,2vw,28px)/1 Caveat,cursive; color: #333; pointer-events: none }
 .controls button { min-width: 44px; min-height: 44px; font-weight: 600 }
 .controls span { text-align: center }
 @media(max-width: 760px) {
@@ -115,6 +117,8 @@
   .toolbar { gap: 6px; padding: 21px 0 }
   .toolbar select { padding: 8px 4px }
   .designs button { padding: 10% 7%; gap: 16px }
+  .viewer { width: 96vw; padding: 8px 10px }
+  .frame { height: 76svh }
 }
 @media(prefers-reduced-motion: reduce) {
   .print,.designs img { transition: none }

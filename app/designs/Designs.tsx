@@ -6,10 +6,11 @@ import Paper from "@/components/Paper";
 import s from "@/components/Paper.module.css";
 
 const designs = [
-  { id: "taily", title: "Taily V2", color: "#ffabc4", alt: "Illustrated pet care dashboard, walk timer and weight dial" },
+  { id: "taily", title: "Taily", color: "#ffabc4", alt: "Illustrated pet care dashboard, walk timer and weight dial" },
   { id: "plated", title: "Plated V1", color: "#9cdcff", alt: "Nutrition journal, salmon poke bowl and water tracker" },
   { id: "loop", title: "Loop", color: "#b6abff", alt: "Daily habits beside a vinyl turntable focus timer" },
   { id: "zest", title: "Plated V2 / Zest", color: "#ffb754", alt: "Orange mascot, oversized lunch lettering and a splashing glass of water" },
+  { id: "porch", title: "Porch", color: "#85dfae", alt: "Sticker-style family map, trip speed playback and Porch Bell safety alerts" },
 ];
 
 export default function Designs() {

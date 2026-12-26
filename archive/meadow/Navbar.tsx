@@ -8,7 +8,8 @@ import { useTheme } from "@/components/ThemeProvider";
 import { SITE_CONFIG } from "@/lib/projects";
 
 const NAV_LINKS = [
-  { label: "meadow", href: "/" },
+  { label: "home", href: "/" },
+  { label: "meadow", href: "/meadow" },
   { label: "projects", href: "/projects" },
   { label: "gallery", href: "/gallery" },
 ];

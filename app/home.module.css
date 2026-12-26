@@ -1,0 +1,142 @@
+@font-face {
+  font-family: Caveat;
+  src: url(/caveat.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.home {
+  --green: #70d580;
+  --sheet: #faf9ed;
+  --line: #789b9b38;
+  --width: min(88%, 1340px);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) var(--sheet);
+  background-size: 29px 29px;
+  color: #070707;
+  font: 600 clamp(16px,1.35vw,22px)/1.2 var(--font-geist-sans),sans-serif;
+  letter-spacing: -.045em;
+  overflow: hidden;
+}
+.home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/grain.svg);
+  opacity: .24;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.paper {
+  background: var(--green);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-bottom: 42px;
+}
+.paper::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 2px);
+  width: 100%;
+  height: 68px;
+  background: var(--green);
+  mask: url(/rip.svg) center / 100% 100% no-repeat;
+}
+.home header,.home footer,.intro,.home nav,.issue,.work {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.home header,.home footer,.intro { width: var(--width); margin-inline: auto }
+.home header { padding: 24px 0 0; z-index: 2 }
+.issue { gap: .55em }
+.issue svg { width: 2em; transform: rotate(-10deg) }
+.home nav { gap: clamp(24px,3.8vw,64px) }
+.home nav a { padding: 12px 0; position: relative }
+.home nav a:hover { text-decoration: underline wavy; text-underline-offset: 5px }
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 1px -15px;
+  border: 2px solid black;
+  border-radius: 60% 45% 55% 45%;
+  transform: rotate(-7deg);
+}
+.poster {
+  position: relative;
+  width: min(94vw, 126svh, 1410px);
+  aspect-ratio: 1000/430;
+  margin: auto;
+  z-index: 1;
+  container-type: inline-size;
+}
+.poster h1 { position: absolute; width: 74%; left: 1%; top: 1% }
+.poster img { width: 100%; height: auto }
+.signature {
+  position: absolute;
+  left: 9%;
+  top: 74%;
+  font: 700 4cqw/1 Caveat,cursive;
+  transform: rotate(-4deg);
+}
+.marks { position: absolute; inset: 0; width: 100% }
+.face {
+  position: absolute;
+  width: 31%;
+  top: 26%;
+  left: 57%;
+  transform: rotate(9deg);
+  transition: transform .28s ease-out;
+}
+.marks g path:nth-child(2) { transform: translate(-64px, 0) }
+.marks path:nth-child(4) { transform: translate(-64px, 0) }
+.face:hover { transform: rotate(-3deg) translateY(-3%) }
+.intro { padding: clamp(30px,5vh,80px) 0; gap: 24px }
+.intro p { font-size: clamp(24px,2.6vw,46px); max-width: 19em; line-height: 1.12; letter-spacing: -.055em }
+.work {
+  padding: 1em 1.65em;
+  border-radius: 55% 46% 51% 48% / 58% 54% 48% 44%;
+  background: black;
+  color: var(--sheet);
+  gap: 1em;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+  font-size: 1.16em;
+  transition: transform .2s;
+}
+.work span { font-size: 1.5em; line-height: .75 }
+.work:hover { transform: rotate(2deg) scale(1.04); color: var(--green) }
+.home footer { border-top: 2px dashed #17171075; padding: 10px 0; font-size: .83em; letter-spacing: -.025em }
+@media(max-width: 760px), (max-aspect-ratio: 4/5) {
+  .home { --width: 89%; background-size: 22px 22px }
+  .home header { padding: 16px 0; font-size: clamp(13px,3.6vw,18px) }
+  .issue { font-size: 0 }
+  .issue svg { width: 32px }
+  .home nav { gap: 4vw }
+  .contact { margin: 0 6px }
+  .contact::before { inset: 4px -8px }
+  .poster { width: min(98vw, 68svh); aspect-ratio: 1/.94 }
+  .poster h1 { width: 98%; top: 1% }
+  .face { width: 51%; left: 44%; top: 35% }
+  .signature { font-size: 7.7cqw; max-width: 5.4em; text-align: center; top: 57%; left: 3% }
+  .marks { top: 34%; left: -11%; width: 112% }
+  .marks path:first-child,.marks path:nth-child(3),.marks > path { display: none }
+  .marks g path:nth-child(2) { transform: translate(-10px, -38px) }
+  .marks path:nth-child(4) { transform: translate(-135px, -15px) }
+  .paper { margin-bottom: 30px }
+  .paper::after { height: 48px; mask-size: 155% 100% }
+  .intro { flex-direction: column; align-items: flex-start; padding: 24px 0 32px; gap: 22px }
+  .intro p { font-size: clamp(22px,6vw,34px) }
+  .work { padding: .85em 1.5em; font-size: 17px }
+  .home footer { font-size: 12px; flex-wrap: wrap; gap: 0 8px; justify-content: space-between }
+  .home footer nav { gap: 12px }
+}
+@media(prefers-reduced-motion: reduce) {
+  .face,.work { transition: none }
+}

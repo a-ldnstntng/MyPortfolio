@@ -1,11 +1,11 @@
 {
   "name": "Ali Andrei Tanting - Software Engineer & Systems Architect",
-  "short_name": "Ali Andrei",
+  "short_name": "Dray",
   "description": "Portfolio of Ali Andrei Tanting - Systems software engineer, telemetry systems, and interactive simulations.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a1917",
-  "theme_color": "#4f5434",
+  "background_color": "#70d580",
+  "theme_color": "#70d580",
   "icons": [
     {
       "src": "/icon-192.png",

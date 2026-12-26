@@ -1,4 +1,4 @@
-import Image from "next/image";
+import DrayHead from "./DrayHead";
 import type { CSSProperties, ReactNode } from "react";
 import { Footer, Header } from "./SiteNav";
 import home from "@/app/home.module.css";
@@ -25,7 +25,7 @@ export default function Paper({ title, note, color, children, tools }: {
             <div className={s.note}>{note}</div>
             <h1 className={title.length > 12 ? s.long : undefined}>{title}</h1>
           </div>
-          <Image className={s.head} src="/dray.svg" alt="" width={480} height={460} priority />
+          <DrayHead key={title} />
         </div>
       </div>
       {tools}

@@ -31,8 +31,11 @@
   mix-blend-mode: multiply;
   pointer-events: none;
 }
+.paper, .paper::after {
+  background: var(--green) url(/soft-folds.webp) center / cover;
+  background-blend-mode: soft-light;
+}
 .paper {
-  background: var(--green);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -45,7 +48,6 @@
   top: calc(100% - 2px);
   width: 100%;
   height: 68px;
-  background: var(--green);
   mask: url(/rip.svg) center / 100% 100% no-repeat;
 }
 .home header,.home footer,.intro,.home nav,.issue,.work {
@@ -86,19 +88,19 @@
   transform: rotate(-4deg);
 }
 .marks { position: absolute; inset: 0; width: 100% }
-.face {
-  position: absolute;
-  width: 31%;
-  top: 26%;
-  left: 57%;
-  transform: rotate(9deg);
-  transition: transform .28s ease-out;
-}
 .marks g path:nth-child(2) { transform: translate(-64px, 0) }
 .marks path:nth-child(4) { transform: translate(-64px, 0) }
-.face:hover { transform: rotate(-3deg) translateY(-3%) }
 .intro { padding: clamp(30px,5vh,80px) 0; gap: 24px }
 .intro p { font-size: clamp(24px,2.6vw,46px); max-width: 19em; line-height: 1.12; letter-spacing: -.055em }
+.location {
+  display: block;
+  width: fit-content;
+  margin-bottom: .35em;
+  font: 700 clamp(24px, 2.2vw, 38px)/1 Caveat, cursive;
+  letter-spacing: normal;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
 .work {
   padding: 1em 1.65em;
   border-radius: 55% 46% 51% 48% / 58% 54% 48% 44%;
@@ -138,7 +140,6 @@
   .contact::before { inset: 4px -8px }
   .poster { width: min(98vw, 68svh); aspect-ratio: 1/.94 }
   .poster h1 { width: 98%; top: 1% }
-  .face { width: 51%; left: 44%; top: 35% }
   .signature { font-size: 7.7cqw; max-width: 5.4em; text-align: center; top: 57%; left: 3% }
   .marks { top: 34%; left: -11%; width: 112% }
   .marks path:first-child,.marks path:nth-child(3),.marks > path { display: none }
@@ -154,5 +155,5 @@
   .home nav a.legacy { padding: 5px 10px }
 }
 @media(prefers-reduced-motion: reduce) {
-  .face,.work { transition: none }
+  .work { transition: none }
 }

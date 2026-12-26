@@ -1,5 +1,5 @@
 import Paper from "@/components/Paper";
-import Link from "next/link";
+import Link from "@/components/PageTurn";
 import { SITE_CONFIG } from "@/lib/projects";
 import s from "@/components/Paper.module.css";
 

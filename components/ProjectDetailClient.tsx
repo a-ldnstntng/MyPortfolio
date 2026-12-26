@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/PageTurn";
 import { notFound } from "next/navigation";
 import ProjectCover from "./ProjectCover";
 import Paper, { colors, tint } from "./Paper";

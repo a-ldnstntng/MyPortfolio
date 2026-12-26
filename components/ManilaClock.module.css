@@ -1,0 +1,50 @@
+.clock { display: flex; align-items: center; gap: 10px; white-space: nowrap }
+.clock time {
+  min-width: 3.7em;
+  font: 700 24px/1 Caveat, cursive;
+  transform: rotate(-4deg);
+  letter-spacing: -.025em;
+}
+.dray { position: relative; width: 70px; height: 48px; touch-action: manipulation }
+.face, .face svg, .face img { position: absolute; top: 0; left: 0; width: 48px; height: 46px }
+.face { transform-origin: 50% 90%; transform: rotate(6deg) }
+.eyes { animation: look 7s infinite }
+.dream { display: none }
+.dream i {
+  position: absolute;
+  right: 14px;
+  top: 15px;
+  font: 700 17px/1 Caveat, cursive;
+  animation: float 2.3s infinite ease-out;
+}
+.dream i + i { animation-delay: -1.15s }
+.dray[data-asleep="true"] .face { transform: rotate(-15deg); animation: breathe 3.6s ease-in-out infinite }
+.dray[data-asleep="true"] svg { visibility: hidden }
+.dray[data-asleep="true"] .dream { display: block }
+@media (hover: hover) {
+  .clock .dray:hover .face { animation: none; transform: rotate(10deg) translateY(-2px) }
+  .clock .dray:hover svg { visibility: visible }
+  .clock .dray:hover .dream { display: none }
+}
+@keyframes breathe {
+  0%,100% { transform: rotate(-15deg) scaleY(.93) }
+  50% { transform: rotate(-10deg) }
+}
+@keyframes look {
+  0%,45%,88%,100% { transform: translateX(0) }
+  49%,60% { transform: translateX(-20px) }
+  65%,80% { transform: translateX(20px) }
+}
+@keyframes float {
+  0% { opacity: 0; transform: translate(0,6px) scale(.6) }
+  28%,67% { opacity: 1 }
+  100% { opacity: 0; transform: translate(14px,-19px) scale(1.4) rotate(12deg) }
+}
+@media(max-width: 760px) {
+  .clock { font-size: 13px; gap: 7px }
+  .clock time { font-size: 21px }
+}
+@media(prefers-reduced-motion: reduce) {
+  .clock .dray[data-asleep] .face, .eyes, .dream i { animation: none }
+  .dream i + i { display: none }
+}

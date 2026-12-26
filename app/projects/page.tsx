@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/PageTurn";
 import Paper, { tint } from "@/components/Paper";
 import ProjectCover from "@/components/ProjectCover";
 import { useProjectOrder, orderLabels } from "@/lib/useProjectOrder";

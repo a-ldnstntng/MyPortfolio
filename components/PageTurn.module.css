@@ -1,0 +1,60 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #101112;
+}
+.stage::backdrop { background: transparent }
+.sheet {
+  position: absolute;
+  inset: -2px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background-image: url(/grain.svg);
+  background-blend-mode: soft-light;
+  animation: cover 210ms cubic-bezier(.55,0,.25,1) both;
+}
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 7vh;
+  top: calc(100% - 2px);
+  background: inherit;
+  mask: url(/rip.svg) center / 100% 100% no-repeat;
+}
+.sheet::before { top: auto; bottom: calc(100% - 2px); transform: rotate(180deg) }
+.mark {
+  position: relative;
+  width: clamp(170px, min(27vw, 42vh), 310px);
+  display: grid;
+  justify-items: center;
+  animation: stamp .37s cubic-bezier(.2,.9,.31,1.35) both;
+}
+.mark img {
+  width: 64%;
+  filter: drop-shadow(2px 7px 4px #14141442);
+  animation: rock .76s ease-in-out infinite alternate;
+}
+.mark svg { position: absolute; width: 100%; fill: currentColor }
+.sheet span {
+  font: 700 clamp(38px, 5vw, 70px)/1 Caveat, cursive;
+  transform: rotate(-5deg);
+}
+.leave { animation: uncover 260ms 60ms cubic-bezier(.63,0,.45,1) both }
+@keyframes cover { from { transform: translateY(110%) } to { transform: none } }
+@keyframes uncover { to { transform: translateY(-110%) } }
+@keyframes stamp { from { transform: scale(.52) rotate(-32deg) } }
+@keyframes rock { from { transform: rotate(-12deg) } to { transform: rotate(14deg) } }
+@media (prefers-reduced-motion: reduce) {
+  .stage .sheet, .mark, .mark img { animation: none }
+}

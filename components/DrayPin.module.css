@@ -1,0 +1,93 @@
+.pin {
+  position: absolute;
+  left: 57%;
+  top: 25%;
+  width: 30%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  perspective: 950px;
+  outline-offset: 6px;
+  touch-action: manipulation;
+}
+.badge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: rotate(8deg);
+  box-shadow: 0 3px 1px #151c19, 1px 6px 3px #10241855, 5px 15px 17px #09271154;
+  transition: transform .35s cubic-bezier(.2,.85,.27,1.25), box-shadow .32s;
+}
+.pin .badge img { position: absolute; width: 120%; max-width: none; left: -10%; top: -10% }
+.badge::after {
+  content: "";
+  position: absolute;
+  inset: -80%;
+  background: linear-gradient(115deg,transparent 38%,#fff1 45%,#fff6 49%,#fff2 53%,transparent 59%);
+  transform: translateX(-38%);
+  transition: transform .45s, opacity .28s;
+  opacity: 0;
+}
+.pin:is(:hover,:focus-visible) .badge {
+  transform: translateY(-4%) rotateX(var(--rx,5deg)) rotateY(var(--ry,-6deg)) rotate(-4deg) scale(1.045);
+  box-shadow: 0 4px 1px #151c19, 3px 10px 6px #10241855, 10px 28px 28px #09271159;
+  transition-duration: .16s;
+}
+.pin:is(:hover,:focus-visible) .badge::after { opacity: .85; transform: translateX(var(--shine,8%)) }
+.hint {
+  position: absolute;
+  bottom: -3%;
+  left: 50%;
+  transform: translate(-50%,30%) rotate(-6deg);
+  background: #131413;
+  color: #faf9ed;
+  border-radius: 100px;
+  font: 600 clamp(13px,1.25vw,21px)/1.2 var(--font-geist-sans),sans-serif;
+  letter-spacing: -.03em;
+  padding: .68em 1.07em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: .2s;
+}
+.pin:is(:hover,:focus-visible) .hint { opacity: 1; transform: translate(-50%,0) rotate(-6deg) }
+@media(max-width: 760px), (max-aspect-ratio: 4/5) {
+  .pin { width: 49%; top: 36%; left: 45% }
+}
+@media(hover: none) {
+  .hint { opacity: 1; transform: translate(-50%,0) rotate(-6deg) }
+}
+.film {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: #0a0b0c;
+  color: white;
+}
+.film::backdrop { background: transparent }
+.film video { width: 100%; height: 100%; object-fit: contain }
+.film p { position: absolute; top: 45%; width: 100%; text-align: center; padding: 1rem }
+.film button {
+  position: absolute;
+  right: max(20px,env(safe-area-inset-right));
+  top: max(20px,env(safe-area-inset-top));
+  border: 1px solid #fff5;
+  background: #1119;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font: 28px/1 Arial;
+  cursor: pointer;
+}
+body:has(.film[open]) { overflow: hidden }
+@media(prefers-reduced-motion: reduce) {
+  .pin .badge, .pin .badge::after, .pin .hint { transition: none }
+  .pin:is(:hover,:focus-visible) .badge { transform: rotate(8deg) }
+  .pin:is(:hover,:focus-visible) .badge::after { opacity: 0 }
+}

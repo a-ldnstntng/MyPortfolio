@@ -1,5 +1,6 @@
+import DrayPin from "@/components/DrayPin";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PageTurn";
 import { Header, Footer } from "@/components/SiteNav";
 import styles from "./home.module.css";
 
@@ -23,9 +24,7 @@ export default function Home() {
             </g>
             <path d="M771 18Q773 49 802 50Q775 56 769 85Q766 57 738 52Q768 47 771 18M871 306Q873 335 902 340Q875 345 870 373Q867 346 842 341Q867 334 871 306"/>
           </svg>
-          <div className={styles.face}>
-            <Image src="/dray.svg" alt="Dray’s round glasses and messy hair" width={480} height={460} priority />
-          </div>
+          <DrayPin />
         </div>
       </div>
       <section className={styles.intro} aria-label="Introduction">

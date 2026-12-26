@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/PageTurn";
 import { SITE_CONFIG } from "@/lib/projects";
 import styles from "@/app/home.module.css";
 

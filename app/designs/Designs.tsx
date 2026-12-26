@@ -21,7 +21,7 @@ export default function Designs() {
     setIndex(i => (i + delta + designs.length) % designs.length);
   }
   return (
-    <Paper title="Designs" color="#ffda43" note="App mockups">
+    <Paper title="Designs" color="#ffda43" note="Mockups made using my own design.md skill">
       <div className={s.designs}>
         {designs.map((item, i) => (
           <button key={item.id} style={{ "--tint": item.color } as CSSProperties} onClick={() => {

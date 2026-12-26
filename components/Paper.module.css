@@ -28,7 +28,7 @@
 .head { width: 17%; margin: 3% 0 -2% -1%; transform: rotate(12deg) }
 .toolbar { padding: 25px 0; font-size: clamp(15px,1.3vw,20px) }
 .toolbar select { background: var(--sheet); border: 2px solid; border-radius: 55% 43% 50% 43%; padding: 8px; cursor: pointer }
-.toolbar a:hover,.controls a:hover,.story a { text-decoration: underline; text-underline-offset: 4px }
+.toolbar a:hover,.controls a:hover,.controls button:hover,.story a { text-decoration: underline; text-underline-offset: 4px }
 .wall,.designs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(14px,2vw,36px); margin-bottom: 5vw }
 /* Keep the mask on the paper so it never clips artwork or focus rings. */
 .tile,.lead,.designs button,.strip {
@@ -96,11 +96,15 @@
 .designs img { width: 100%; height: auto; aspect-ratio: 1.46; object-fit: contain; transform: rotate(-2deg); transition: transform .25s; filter: drop-shadow(4px 5px 0 #0009) }
 .designs button:nth-child(even) img { transform: rotate(2deg) }
 .designs button:hover img { transform: scale(1.06) }
-.viewer { margin: auto; width: min(96vw,1380px); background: var(--sheet); color: black; padding: 10px clamp(12px,1.8vw,24px); border: 3px solid; font-size: clamp(15px,1.4vw,20px) }
+.viewer { margin: auto; width: min(96vw,1380px); height: min(94dvh,960px); max-width: 96vw; max-height: 94dvh; background: var(--sheet); color: black; padding: 8px clamp(12px,1.6vw,22px); border: 3px solid; font-size: clamp(14px,1.25vw,18px); overflow: hidden }
+.viewer[open] { display: flex; flex-direction: column; gap: 6px }
+.viewer.expanded,.viewer:fullscreen { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; border: 0; padding: 8px 16px }
 .viewer::backdrop { background: #000c }
-.frame { position: relative; width: 100%; height: min(80svh, 880px); border: 2px solid #0003; background: #f2f1ec; overflow: hidden }
-.frame iframe { width: 100%; height: 100%; border: 0; display: block }
-.loading { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(20px,2vw,28px)/1 Caveat,cursive; color: #333; pointer-events: none }
+.viewer .controls { flex: none }
+.actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap }
+.frame { position: relative; flex: 1; min-height: 0; width: 100%; border: 2px solid #0002; overflow: hidden }
+.frame iframe { border: 0; display: block }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(20px,2vw,28px)/1 Caveat,cursive; color: #333; pointer-events: none; z-index: 1 }
 .controls button { min-width: 44px; min-height: 44px; font-weight: 600 }
 .controls span { text-align: center }
 @media(max-width: 760px) {
@@ -117,8 +121,8 @@
   .toolbar { gap: 6px; padding: 21px 0 }
   .toolbar select { padding: 8px 4px }
   .designs button { padding: 10% 7%; gap: 16px }
-  .viewer { width: 96vw; padding: 8px 10px }
-  .frame { height: 76svh }
+  .viewer { width: 96vw; height: 92dvh; max-height: 92dvh; padding: 8px 10px }
+  .actions { gap: 12px }
 }
 @media(prefers-reduced-motion: reduce) {
   .print,.designs img { transition: none }

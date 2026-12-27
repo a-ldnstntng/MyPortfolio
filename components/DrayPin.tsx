@@ -63,7 +63,7 @@ export default function DrayPin() {
 
   return (
     <>
-      <button type="button" ref={button} className={s.pin} aria-label="Play Dray film, 12 seconds"
+      <button type="button" ref={button} className={s.pin} data-film-pin aria-label="Play Dray film, 12 seconds"
         aria-haspopup="dialog" onPointerMove={tilt} onClick={play}>
         <span className={s.badge}>
           <Image src="/dray-pin.webp" alt="" width={480} height={480} priority draggable={false} />

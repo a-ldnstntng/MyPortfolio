@@ -1,0 +1,31 @@
+.stage { display: none }
+:global(html[data-drop]) .stage {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+:global(html[data-drop="waiting"]) .stage > *,
+:global(html[data-drop="waiting"]) .stage ~ *,
+:global(html[data-drop]) .stage ~ * [data-film-pin] { visibility: hidden }
+.drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  will-change: transform;
+  box-shadow: 0 3px 1px #151c19, 1px 6px 3px #10241855, 5px 15px 17px #09271154;
+}
+.drop img { position: absolute; inset: -10%; width: 120%; max-width: none }
+.drop svg { position: absolute; inset: 0; width: 100%; fill: #101112 }
+.gloss {
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg, transparent 40%, #fff5 50%, transparent 56%);
+}
+.star { position: absolute; fill: black }

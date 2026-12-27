@@ -1,4 +1,5 @@
 import DrayPin from "@/components/DrayPin";
+import StickerDrop from "@/components/StickerDrop";
 import Image from "next/image";
 import Link from "@/components/PageTurn";
 import { Header, Footer } from "@/components/SiteNav";
@@ -10,6 +11,7 @@ export const viewport = { themeColor: "#70d580" };
 export default function Home() {
   return (
     <main className={styles.home}>
+      <StickerDrop />
       <div className={styles.paper}>
         <Header />
         <div className={styles.poster}>
